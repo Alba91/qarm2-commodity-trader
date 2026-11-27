@@ -1,0 +1,352 @@
+commodity,preset,metric,benchmark,model
+WTI crude oil,Senior,Return (%/yr),8.200851485768258,9.702676141197598
+WTI crude oil,Senior,Volatility (%),9.158262893613564,10.748768562843932
+WTI crude oil,Senior,Sharpe,0.722328602634718,0.7547842766990487
+WTI crude oil,Senior,Max drawdown (%),-21.65414810877261,-22.956625132475484
+WTI crude oil,Senior,"Total risk, 1y (%)",9.445267963607265,9.476299137223533
+WTI crude oil,Senior,Total return / total risk,0.9391646950525332,1.0637744903505264
+WTI crude oil,Senior,Worst 5% of 12m windows (%),-4.520541892486605,-4.529203910012719
+WTI crude oil,Senior,t-stat vs benchmark,,2.7861204144892198
+WTI crude oil,Senior,Turnover (%/month),,1.110290186293592
+WTI crude oil,Confirmed,Return (%/yr),8.200851485768258,9.702628827968509
+WTI crude oil,Confirmed,Volatility (%),9.158262893613564,10.748736096350997
+WTI crude oil,Confirmed,Sharpe,0.722328602634718,0.7547820513392798
+WTI crude oil,Confirmed,Max drawdown (%),-21.65414810877261,-22.95669627414114
+WTI crude oil,Confirmed,"Total risk, 1y (%)",18.32296781025907,17.92970497468021
+WTI crude oil,Confirmed,Total return / total risk,0.5224770399881432,0.5835560200232688
+WTI crude oil,Confirmed,Worst 5% of 12m windows (%),-11.308284504782492,-9.885459453269208
+WTI crude oil,Confirmed,t-stat vs benchmark,,2.7860555991044627
+WTI crude oil,Confirmed,Turnover (%/month),,1.1115032287096605
+WTI crude oil,Junior,Return (%/yr),8.200851485768258,9.702677679752737
+WTI crude oil,Junior,Volatility (%),9.158262893613564,10.74875899547535
+WTI crude oil,Junior,Sharpe,0.722328602634718,0.7547850023951925
+WTI crude oil,Junior,Max drawdown (%),-21.65414810877261,-22.956409560484538
+WTI crude oil,Junior,"Total risk, 1y (%)",28.78382470872544,28.460774902145957
+WTI crude oil,Junior,Total return / total risk,0.35770921087476265,0.38145173272899585
+WTI crude oil,Junior,Worst 5% of 12m windows (%),-22.998579659185836,-21.854904275804355
+WTI crude oil,Junior,t-stat vs benchmark,,2.7861001677610857
+WTI crude oil,Junior,Turnover (%/month),,1.1113503494809096
+Brent crude oil,Senior,Return (%/yr),8.200851485768258,9.316750356593413
+Brent crude oil,Senior,Volatility (%),9.158262893613564,10.363282794971568
+Brent crude oil,Senior,Sharpe,0.722328602634718,0.7459448485093692
+Brent crude oil,Senior,Max drawdown (%),-21.65414810877261,-22.61117343711071
+Brent crude oil,Senior,"Total risk, 1y (%)",9.60526283510261,9.968583004315104
+Brent crude oil,Senior,Total return / total risk,0.9426339072626684,0.9992600526693469
+Brent crude oil,Senior,Worst 5% of 12m windows (%),-3.901382213224759,-4.206993499794262
+Brent crude oil,Senior,t-stat vs benchmark,,2.35231004114087
+Brent crude oil,Senior,Turnover (%/month),,1.8011982275153746
+Brent crude oil,Confirmed,Return (%/yr),8.200851485768258,9.331014295497997
+Brent crude oil,Confirmed,Volatility (%),9.158262893613564,10.365341662283257
+Brent crude oil,Confirmed,Sharpe,0.722328602634718,0.7471593487800493
+Brent crude oil,Confirmed,Max drawdown (%),-21.65414810877261,-22.611399275439435
+Brent crude oil,Confirmed,"Total risk, 1y (%)",19.020751856038977,18.954962356815603
+Brent crude oil,Confirmed,Total return / total risk,0.5231810809885669,0.5604337562815235
+Brent crude oil,Confirmed,Worst 5% of 12m windows (%),-10.37528581794111,-9.806639827948318
+Brent crude oil,Confirmed,t-stat vs benchmark,,2.3812559902617965
+Brent crude oil,Confirmed,Turnover (%/month),,1.840029243739819
+Brent crude oil,Junior,Return (%/yr),8.200851485768258,9.332290087787271
+Brent crude oil,Junior,Volatility (%),9.158262893613564,10.365510738532901
+Brent crude oil,Junior,Sharpe,0.722328602634718,0.7472689256586584
+Brent crude oil,Junior,Max drawdown (%),-21.65414810877261,-22.611482893009484
+Brent crude oil,Junior,"Total risk, 1y (%)",29.99124182053437,29.881480909849433
+Brent crude oil,Junior,Total return / total risk,0.362578836871184,0.37808266515599503
+Brent crude oil,Junior,Worst 5% of 12m windows (%),-21.636619794684115,-21.114288760173487
+Brent crude oil,Junior,t-stat vs benchmark,,2.3838813341428056
+Brent crude oil,Junior,Turnover (%/month),,1.8436435111750187
+Natural gas,Senior,Return (%/yr),8.200851485768258,8.52357219884382
+Natural gas,Senior,Volatility (%),9.158262893613564,9.488031372209461
+Natural gas,Senior,Sharpe,0.722328602634718,0.7308568366362613
+Natural gas,Senior,Max drawdown (%),-21.65414810877261,-21.756623252285824
+Natural gas,Senior,"Total risk, 1y (%)",6.7160095872714916,6.917984001441465
+Natural gas,Senior,Total return / total risk,1.1482274611742285,1.1574381679154573
+Natural gas,Senior,Worst 5% of 12m windows (%),-2.5847076143483654,-2.362815377812048
+Natural gas,Senior,t-stat vs benchmark,,1.371137906531863
+Natural gas,Senior,Turnover (%/month),,0.9931758439413968
+Natural gas,Confirmed,Return (%/yr),8.200851485768258,8.448792643392611
+Natural gas,Confirmed,Volatility (%),9.158262893613564,9.723607450079026
+Natural gas,Confirmed,Sharpe,0.722328602634718,0.705454925816998
+Natural gas,Confirmed,Max drawdown (%),-21.65414810877261,-22.369223331204815
+Natural gas,Confirmed,"Total risk, 1y (%)",9.952153871277444,10.210589642915114
+Natural gas,Confirmed,Total return / total risk,0.7221384755815345,0.7218243648524876
+Natural gas,Confirmed,Worst 5% of 12m windows (%),-8.073968622798045,-9.013955537608682
+Natural gas,Confirmed,t-stat vs benchmark,,0.7326091732311649
+Natural gas,Confirmed,Turnover (%/month),,1.531331037870346
+Natural gas,Junior,Return (%/yr),8.200851485768258,8.412674580085001
+Natural gas,Junior,Volatility (%),9.158262893613564,9.89829672782169
+Natural gas,Junior,Sharpe,0.722328602634718,0.6893478514154439
+Natural gas,Junior,Max drawdown (%),-21.65414810877261,-23.03866762287361
+Natural gas,Junior,"Total risk, 1y (%)",15.398370576626522,15.477477692839376
+Natural gas,Junior,Total return / total risk,0.43167202212139966,0.4364456102667822
+Natural gas,Junior,Worst 5% of 12m windows (%),-16.120843847353346,-16.850019865969738
+Natural gas,Junior,t-stat vs benchmark,,0.5087646431640132
+Natural gas,Junior,Turnover (%/month),,2.0955583433535687
+Gold,Senior,Return (%/yr),8.256888020282968,9.401823017828377
+Gold,Senior,Volatility (%),9.412395378128355,11.007457744069267
+Gold,Senior,Sharpe,0.708118516073502,0.7091959990950135
+Gold,Senior,Max drawdown (%),-22.32580086735624,-23.86139115416529
+Gold,Senior,"Total risk, 1y (%)",9.083613081894674,9.777555983949467
+Gold,Senior,Total return / total risk,0.8402693146022505,0.8722244974564225
+Gold,Senior,Worst 5% of 12m windows (%),-11.907033458803912,-12.123260861750602
+Gold,Senior,t-stat vs benchmark,,2.2039529187957703
+Gold,Senior,Turnover (%/month),,1.055443345409263
+Gold,Confirmed,Return (%/yr),8.256888020282968,9.402081524617692
+Gold,Confirmed,Volatility (%),9.412395378128355,11.007545502274766
+Gold,Confirmed,Sharpe,0.708118516073502,0.7092137337615898
+Gold,Confirmed,Max drawdown (%),-22.32580086735624,-23.86130498284478
+Gold,Confirmed,"Total risk, 1y (%)",12.816958004811784,12.94623726181659
+Gold,Confirmed,Total return / total risk,0.5502636251766855,0.5956409085957464
+Gold,Confirmed,Worst 5% of 12m windows (%),-11.695036261544363,-11.722256286674664
+Gold,Confirmed,t-stat vs benchmark,,2.204410400671304
+Gold,Confirmed,Turnover (%/month),,1.0547981815827188
+Gold,Junior,Return (%/yr),8.256888020282968,9.402054768445442
+Gold,Junior,Volatility (%),9.412395378128355,11.007550016608459
+Gold,Junior,Sharpe,0.708118516073502,0.7092110407245341
+Gold,Junior,Max drawdown (%),-22.32580086735624,-23.86139686036405
+Gold,Junior,"Total risk, 1y (%)",17.884865153320536,17.829433278332267
+Gold,Junior,Total return / total risk,0.36097689538985084,0.3853563703660995
+Gold,Junior,Worst 5% of 12m windows (%),-16.371622589597713,-15.823261744881592
+Gold,Junior,t-stat vs benchmark,,2.2043595730818377
+Gold,Junior,Turnover (%/month),,1.0546798184592476
+Silver,Senior,Return (%/yr),8.200851485768258,9.158107165816027
+Silver,Senior,Volatility (%),9.158262893613564,10.738089148165786
+Silver,Senior,Sharpe,0.722328602634718,0.7043247315660728
+Silver,Senior,Max drawdown (%),-21.65414810877261,-23.444944412691406
+Silver,Senior,"Total risk, 1y (%)",11.170732462672298,11.529008403962955
+Silver,Senior,Total return / total risk,0.7300990405432799,0.7656374819240316
+Silver,Senior,Worst 5% of 12m windows (%),-13.5698135372468,-14.027599806861446
+Silver,Senior,t-stat vs benchmark,,1.7015884698401047
+Silver,Senior,Turnover (%/month),,1.2008653403427394
+Silver,Confirmed,Return (%/yr),8.200851485768258,9.158582481973284
+Silver,Confirmed,Volatility (%),9.158262893613564,10.73812063366794
+Silver,Confirmed,Sharpe,0.722328602634718,0.7043667084074289
+Silver,Confirmed,Max drawdown (%),-21.65414810877261,-23.444979873560058
+Silver,Confirmed,"Total risk, 1y (%)",17.654388311166723,17.626102341824186
+Silver,Confirmed,Total return / total risk,0.45889063670010904,0.48764250354542316
+Silver,Confirmed,Worst 5% of 12m windows (%),-16.871254154792897,-17.00922124371512
+Silver,Confirmed,t-stat vs benchmark,,1.702420354981492
+Silver,Confirmed,Turnover (%/month),,1.1999141842688412
+Silver,Junior,Return (%/yr),8.200851485768258,9.158456349462238
+Silver,Junior,Volatility (%),9.158262893613564,10.738127179620493
+Silver,Junior,Sharpe,0.722328602634718,0.704354512781492
+Silver,Junior,Max drawdown (%),-21.65414810877261,-23.444815613259184
+Silver,Junior,"Total risk, 1y (%)",25.27202982553639,25.169962592511208
+Silver,Junior,Total return / total risk,0.318358342103135,0.33199966232204936
+Silver,Junior,Worst 5% of 12m windows (%),-22.849430078439376,-22.61152694254413
+Silver,Junior,t-stat vs benchmark,,1.702180832384054
+Silver,Junior,Turnover (%/month),,1.1999270736708183
+Copper,Senior,Return (%/yr),8.200851485768258,9.585796663795147
+Copper,Senior,Volatility (%),9.158262893613564,10.695361820310884
+Copper,Senior,Sharpe,0.722328602634718,0.7474209117963105
+Copper,Senior,Max drawdown (%),-21.65414810877261,-23.119404722201097
+Copper,Senior,"Total risk, 1y (%)",7.369927591898224,8.293618569675617
+Copper,Senior,Total return / total risk,0.9783727036610068,1.0017123771150434
+Copper,Senior,Worst 5% of 12m windows (%),-8.87809757501591,-8.980061750484753
+Copper,Senior,t-stat vs benchmark,,2.636573130030521
+Copper,Senior,Turnover (%/month),,2.283892186652712
+Copper,Confirmed,Return (%/yr),8.200851485768258,9.624821068193189
+Copper,Confirmed,Volatility (%),9.158262893613564,10.735921603416982
+Copper,Confirmed,Sharpe,0.722328602634718,0.7482829940511261
+Copper,Confirmed,Max drawdown (%),-21.65414810877261,-23.1725553935632
+Copper,Confirmed,"Total risk, 1y (%)",9.266407837915681,9.708263460446817
+Copper,Confirmed,Total return / total risk,0.6642728405174979,0.7192957675001713
+Copper,Confirmed,Worst 5% of 12m windows (%),-8.584950854181079,-8.029225957380639
+Copper,Confirmed,t-stat vs benchmark,,2.669343970116455
+Copper,Confirmed,Turnover (%/month),,1.1847235609318705
+Copper,Junior,Return (%/yr),8.200851485768258,9.624844521626946
+Copper,Junior,Volatility (%),9.158262893613564,10.735938918480555
+Copper,Junior,Sharpe,0.722328602634718,0.7482839464615139
+Copper,Junior,Max drawdown (%),-21.65414810877261,-23.172579258083058
+Copper,Junior,"Total risk, 1y (%)",12.89930392479588,13.039787052712018
+Copper,Junior,Total return / total risk,0.3930379466897493,0.42876954227768993
+Copper,Junior,Worst 5% of 12m windows (%),-17.024968452544545,-16.459646361473304
+Copper,Junior,t-stat vs benchmark,,2.669361524588833
+Copper,Junior,Turnover (%/month),,1.1846970657441025
+Wheat,Senior,Return (%/yr),8.200851485768258,9.29190795684574
+Wheat,Senior,Volatility (%),9.158262893613564,10.706041579846882
+Wheat,Senior,Sharpe,0.722328602634718,0.7191854070473949
+Wheat,Senior,Max drawdown (%),-21.65414810877261,-23.154070961930206
+Wheat,Senior,"Total risk, 1y (%)",5.711682288333158,6.700669088965807
+Wheat,Senior,Total return / total risk,1.1567392993984327,1.1146809914005544
+Wheat,Senior,Worst 5% of 12m windows (%),-3.3615541779090403,-4.3172605318132
+Wheat,Senior,t-stat vs benchmark,,1.907688932301194
+Wheat,Senior,Turnover (%/month),,2.29547311668915
+Wheat,Confirmed,Return (%/yr),8.200851485768258,9.412297896062364
+Wheat,Confirmed,Volatility (%),9.158262893613564,10.862439653013146
+Wheat,Confirmed,Sharpe,0.722328602634718,0.7200118409230399
+Wheat,Confirmed,Max drawdown (%),-21.65414810877261,-23.393303565905487
+Wheat,Confirmed,"Total risk, 1y (%)",7.628332180771916,8.054373749065583
+Wheat,Confirmed,Total return / total risk,0.6440070148725419,0.697735210466276
+Wheat,Confirmed,Worst 5% of 12m windows (%),-9.622857473664906,-8.002723649913888
+Wheat,Confirmed,t-stat vs benchmark,,1.9614936914079755
+Wheat,Confirmed,Turnover (%/month),,1.489132354595065
+Wheat,Junior,Return (%/yr),8.200851485768258,9.413448552953652
+Wheat,Junior,Volatility (%),9.158262893613564,10.862652061729523
+Wheat,Junior,Sharpe,0.722328602634718,0.7201023883909918
+Wheat,Junior,Max drawdown (%),-21.65414810877261,-23.393404487630832
+Wheat,Junior,"Total risk, 1y (%)",12.27991125109387,12.350146233045646
+Wheat,Junior,Total return / total risk,0.25811803677746775,0.2927043159789202
+Wheat,Junior,Worst 5% of 12m windows (%),-19.226829697629302,-17.93965692736338
+Wheat,Junior,t-stat vs benchmark,,1.9633200192463165
+Wheat,Junior,Turnover (%/month),,1.4891848532860807
+Corn,Senior,Return (%/yr),8.200851485768258,9.205461612265253
+Corn,Senior,Volatility (%),9.158262893613564,10.29669737371661
+Corn,Senior,Sharpe,0.722328602634718,0.7390522900569538
+Corn,Senior,Max drawdown (%),-21.65414810877261,-22.777772446680945
+Corn,Senior,"Total risk, 1y (%)",7.646596215237303,8.424399892451826
+Corn,Senior,Total return / total risk,0.8197874152473986,0.841819714587448
+Corn,Senior,Worst 5% of 12m windows (%),-12.788669729657231,-13.221824344398664
+Corn,Senior,t-stat vs benchmark,,2.3122822824311635
+Corn,Senior,Turnover (%/month),,1.71786476087824
+Corn,Confirmed,Return (%/yr),8.200851485768258,9.3007829669608
+Corn,Confirmed,Volatility (%),9.158262893613564,10.624489878014776
+Corn,Confirmed,Sharpe,0.722328602634718,0.7253051338067684
+Corn,Confirmed,Max drawdown (%),-21.65414810877261,-23.43659495134135
+Corn,Confirmed,"Total risk, 1y (%)",8.849479496766817,9.42770613291853
+Corn,Confirmed,Total return / total risk,0.4764244953037148,0.5163963495235694
+Corn,Confirmed,Worst 5% of 12m windows (%),-13.200631857714878,-13.857436022257632
+Corn,Confirmed,t-stat vs benchmark,,2.082986805990516
+Corn,Confirmed,Turnover (%/month),,1.1133522411680994
+Corn,Junior,Return (%/yr),8.200851485768258,9.30091808027735
+Corn,Junior,Volatility (%),9.158262893613564,10.62449875891639
+Corn,Junior,Sharpe,0.722328602634718,0.725317275906745
+Corn,Junior,Max drawdown (%),-21.65414810877261,-23.436593955609176
+Corn,Junior,"Total risk, 1y (%)",11.380008821435341,11.61978635290535
+Corn,Junior,Total return / total risk,0.18493039074845197,0.2164653128566098
+Corn,Junior,Worst 5% of 12m windows (%),-14.83844717397321,-15.137968677831628
+Corn,Junior,t-stat vs benchmark,,2.0832113726287633
+Corn,Junior,Turnover (%/month),,1.1134028907531373
+Soybeans,Senior,Return (%/yr),8.200851485768258,9.520194153639991
+Soybeans,Senior,Volatility (%),9.158262893613564,10.74890311378708
+Soybeans,Senior,Sharpe,0.722328602634718,0.7377806388849282
+Soybeans,Senior,Max drawdown (%),-21.65414810877261,-23.154501894278024
+Soybeans,Senior,"Total risk, 1y (%)",7.727679736018672,9.049251710557732
+Soybeans,Senior,Total return / total risk,0.8452164792372192,0.8496425208201475
+Soybeans,Senior,Worst 5% of 12m windows (%),-9.209055658143985,-9.847619860807743
+Soybeans,Senior,t-stat vs benchmark,,2.446717980222133
+Soybeans,Senior,Turnover (%/month),,1.7768800792517125
+Soybeans,Confirmed,Return (%/yr),8.200851485768258,9.681701940623896
+Soybeans,Confirmed,Volatility (%),9.158262893613564,10.882583550183186
+Soybeans,Confirmed,Sharpe,0.722328602634718,0.7437472899137169
+Soybeans,Confirmed,Max drawdown (%),-21.65414810877261,-23.322991383079838
+Soybeans,Confirmed,"Total risk, 1y (%)",9.875330298106535,10.73395370433668
+Soybeans,Confirmed,Total return / total risk,0.48175968114104467,0.5327693466745291
+Soybeans,Confirmed,Worst 5% of 12m windows (%),-11.243583682495647,-11.460176969285017
+Soybeans,Confirmed,t-stat vs benchmark,,2.526999571715492
+Soybeans,Confirmed,Turnover (%/month),,1.0283212248978733
+Soybeans,Junior,Return (%/yr),8.200851485768258,9.681697263730362
+Soybeans,Junior,Volatility (%),9.158262893613564,10.882624847541782
+Soybeans,Junior,Sharpe,0.722328602634718,0.7437438460161305
+Soybeans,Junior,Max drawdown (%),-21.65414810877261,-23.322618414300834
+Soybeans,Junior,"Total risk, 1y (%)",13.603592963373847,14.001662428337443
+Soybeans,Junior,Total return / total risk,0.2155611434495942,0.2526550268232006
+Soybeans,Junior,Worst 5% of 12m windows (%),-17.866221574540354,-17.885982010458157
+Soybeans,Junior,t-stat vs benchmark,,2.5269739741914456
+Soybeans,Junior,Turnover (%/month),,1.028806452917801
+Coffee,Senior,Return (%/yr),8.200851485768258,9.057775569084589
+Coffee,Senior,Volatility (%),9.158262893613564,9.49498265707509
+Coffee,Senior,Sharpe,0.722328602634718,0.7868978009197487
+Coffee,Senior,Max drawdown (%),-21.65414810877261,-21.957757854910565
+Coffee,Senior,"Total risk, 1y (%)",7.500257639663251,7.87049674364759
+Coffee,Senior,Total return / total risk,0.9590126415723296,1.0042115094578141
+Coffee,Senior,Worst 5% of 12m windows (%),-9.558793866432177,-9.393862168264993
+Coffee,Senior,t-stat vs benchmark,,3.954846783627709
+Coffee,Senior,Turnover (%/month),,1.384942293591992
+Coffee,Confirmed,Return (%/yr),8.200851485768258,9.535835994507964
+Coffee,Confirmed,Volatility (%),9.158262893613564,9.74278107949909
+Coffee,Confirmed,Sharpe,0.722328602634718,0.8160755958226684
+Coffee,Confirmed,Max drawdown (%),-21.65414810877261,-22.250054171988943
+Coffee,Confirmed,"Total risk, 1y (%)",9.066931354813972,9.335777008871164
+Coffee,Confirmed,Total return / total risk,0.6748693469377163,0.7436000988922555
+Coffee,Confirmed,Worst 5% of 12m windows (%),-9.24178006255393,-9.202124935336045
+Coffee,Confirmed,t-stat vs benchmark,,3.7534584838443985
+Coffee,Confirmed,Turnover (%/month),,1.6861361280511065
+Coffee,Junior,Return (%/yr),8.200851485768258,9.538592285927324
+Coffee,Junior,Volatility (%),9.158262893613564,9.742533413006148
+Coffee,Junior,Sharpe,0.722328602634718,0.8163752915099101
+Coffee,Junior,Max drawdown (%),-21.65414810877261,-22.250368091416394
+Coffee,Junior,"Total risk, 1y (%)",12.197128036349092,12.268415621435773
+Coffee,Junior,Total return / total risk,0.41109778377428996,0.4510540497008062
+Coffee,Junior,Worst 5% of 12m windows (%),-13.373931982740153,-13.36513496864556
+Coffee,Junior,t-stat vs benchmark,,3.761293554138162
+Coffee,Junior,Turnover (%/month),,1.700272592327158
+Sugar,Senior,Return (%/yr),8.200851485768258,9.377813583233719
+Sugar,Senior,Volatility (%),9.158262893613564,10.562035019143465
+Sugar,Senior,Sharpe,0.722328602634718,0.7367988684874699
+Sugar,Senior,Max drawdown (%),-21.65414810877261,-22.804804767737675
+Sugar,Senior,"Total risk, 1y (%)",7.959115197948073,8.624191064642114
+Sugar,Senior,Total return / total risk,0.8421357444699166,0.8827683556889238
+Sugar,Senior,Worst 5% of 12m windows (%),-14.254425111798163,-14.196620582687553
+Sugar,Senior,t-stat vs benchmark,,1.9389658388251487
+Sugar,Senior,Turnover (%/month),,1.9385847004381063
+Sugar,Confirmed,Return (%/yr),8.200851485768258,9.443711150624294
+Sugar,Confirmed,Volatility (%),9.158262893613564,10.597840296418386
+Sugar,Confirmed,Sharpe,0.722328602634718,0.740649732194839
+Sugar,Confirmed,Max drawdown (%),-21.65414810877261,-22.881267010584693
+Sugar,Confirmed,"Total risk, 1y (%)",9.514805407571519,9.766315552978595
+Sugar,Confirmed,Total return / total risk,0.5370353198033286,0.5956888220990726
+Sugar,Confirmed,Worst 5% of 12m windows (%),-16.201694936219603,-16.191827861219306
+Sugar,Confirmed,t-stat vs benchmark,,2.0004916875002157
+Sugar,Confirmed,Turnover (%/month),,1.286253398453501
+Sugar,Junior,Return (%/yr),8.200851485768258,9.443867271704473
+Sugar,Junior,Volatility (%),9.158262893613564,10.597854548983255
+Sugar,Junior,Sharpe,0.722328602634718,0.740663333749645
+Sugar,Junior,Max drawdown (%),-21.65414810877261,-22.881216395935
+Sugar,Junior,"Total risk, 1y (%)",12.313104645941584,12.343007705593259
+Sugar,Junior,Total return / total risk,0.2818974350138903,0.31732539434246243
+Sugar,Junior,Worst 5% of 12m windows (%),-18.877162597661037,-18.41807466212358
+Sugar,Junior,t-stat vs benchmark,,2.0007143839959345
+Sugar,Junior,Turnover (%/month),,1.2869956356441774
+Cocoa,Senior,Return (%/yr),8.200851485768258,9.160126229610542
+Cocoa,Senior,Volatility (%),9.158262893613564,10.857934238723246
+Cocoa,Senior,Sharpe,0.722328602634718,0.6966567329014478
+Cocoa,Senior,Max drawdown (%),-21.65414810877261,-23.935712074549343
+Cocoa,Senior,"Total risk, 1y (%)",11.563455520355431,12.084263539716865
+Cocoa,Senior,Total return / total risk,0.7366218820403428,0.7647704567792126
+Cocoa,Senior,Worst 5% of 12m windows (%),-12.312198664908408,-12.618865441165877
+Cocoa,Senior,t-stat vs benchmark,,1.5841312739024644
+Cocoa,Senior,Turnover (%/month),,1.763886212209359
+Cocoa,Confirmed,Return (%/yr),8.200851485768258,9.222768706367438
+Cocoa,Confirmed,Volatility (%),9.158262893613564,10.916985050888673
+Cocoa,Confirmed,Sharpe,0.722328602634718,0.6986777242516863
+Cocoa,Confirmed,Max drawdown (%),-21.65414810877261,-23.910677489565735
+Cocoa,Confirmed,"Total risk, 1y (%)",18.362908687777914,18.57158043161093
+Cocoa,Confirmed,Total return / total risk,0.4817887737468034,0.506828601057143
+Cocoa,Confirmed,Worst 5% of 12m windows (%),-12.647254937612825,-12.702902247507335
+Cocoa,Confirmed,t-stat vs benchmark,,1.6505660712934243
+Cocoa,Confirmed,Turnover (%/month),,1.6408885147433308
+Cocoa,Junior,Return (%/yr),8.200851485768258,9.222860377128862
+Cocoa,Junior,Volatility (%),9.158262893613564,10.916985267298529
+Cocoa,Junior,Sharpe,0.722328602634718,0.6986861297888782
+Cocoa,Junior,Max drawdown (%),-21.65414810877261,-23.91076066312352
+Cocoa,Junior,"Total risk, 1y (%)",26.247374236011566,26.316576557443355
+Cocoa,Junior,Total return / total risk,0.34996543740410596,0.36257801810151674
+Cocoa,Junior,Worst 5% of 12m windows (%),-19.04490647137414,-18.29218249653328
+Cocoa,Junior,t-stat vs benchmark,,1.650723096704471
+Cocoa,Junior,Turnover (%/month),,1.641023734937356
+Cotton,Senior,Return (%/yr),8.200851485768258,9.393538636492993
+Cotton,Senior,Volatility (%),9.158262893613564,10.993715669961619
+Cotton,Senior,Sharpe,0.722328602634718,0.7094901431237648
+Cotton,Senior,Max drawdown (%),-21.65414810877261,-24.029018259484648
+Cotton,Senior,"Total risk, 1y (%)",5.479881653940913,6.433898590914443
+Cotton,Senior,Total return / total risk,1.1345283943787212,1.107037664814985
+Cotton,Senior,Worst 5% of 12m windows (%),-4.793144912597569,-5.616774865952464
+Cotton,Senior,t-stat vs benchmark,,1.9026171264378344
+Cotton,Senior,Turnover (%/month),,1.4565471782612276
+Cotton,Confirmed,Return (%/yr),8.200851485768258,9.421894982899623
+Cotton,Confirmed,Volatility (%),9.158262893613564,11.01226950277701
+Cotton,Confirmed,Sharpe,0.722328602634718,0.7109065905704233
+Cotton,Confirmed,Max drawdown (%),-21.65414810877261,-23.989800261532956
+Cotton,Confirmed,"Total risk, 1y (%)",6.484330299917823,6.7676791037583035
+Cotton,Confirmed,Total return / total risk,0.6338472992122136,0.7079753140326086
+Cotton,Confirmed,Worst 5% of 12m windows (%),-8.670528687647773,-8.091512961114894
+Cotton,Confirmed,t-stat vs benchmark,,1.9331822482529772
+Cotton,Confirmed,Turnover (%/month),,1.1942037240648196
+Cotton,Junior,Return (%/yr),8.200851485768258,9.421930362886613
+Cotton,Junior,Volatility (%),9.158262893613564,11.012295105247969
+Cotton,Junior,Sharpe,0.722328602634718,0.7109081454952565
+Cotton,Junior,Max drawdown (%),-21.65414810877261,-23.989879632054656
+Cotton,Junior,"Total risk, 1y (%)",10.445712189644993,10.415330637371207
+Cotton,Junior,Total return / total risk,0.18594936156865854,0.2276779661139017
+Cotton,Junior,Worst 5% of 12m windows (%),-17.81014882973385,-17.146659524418357
+Cotton,Junior,t-stat vs benchmark,,1.933219861686527
+Cotton,Junior,Turnover (%/month),,1.1945116229129051
