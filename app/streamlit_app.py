@@ -188,7 +188,12 @@ with tabs[1]:
     yb = annual_bonus_change(vol[c]).loc[2008:2025]
     spy = ((1 + ret['SPY']).groupby(ret.index.year).prod() - 1).loc[2008:2025] * 100
     corr = yb.corr(spy)
-    st.subheader(f'Your bonus pays in crises: correlation with US equities {corr:.2f} (calendar years)')
+    if hedge and corr < 0:
+        st.subheader(f'Your bonus pays in crises: correlation with US equities {corr:.2f} (calendar years)')
+    elif hedge:
+        st.subheader(f'Your bonus moves with markets: correlation with US equities {corr:.2f} (calendar years)')
+    else:
+        st.subheader(f'Your bonus barely follows markets: correlation with US equities {corr:.2f} (calendar years)')
     fig = go.Figure()
     fig.add_bar(x=yb.index, y=yb.values, name=f'Bonus proxy ({c} volatility), % change', marker_color=BLUE)
     fig.add_bar(x=spy.index, y=spy.values, name='US equities (SPY), % return', marker_color=GREY)

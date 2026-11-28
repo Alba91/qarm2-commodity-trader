@@ -5,6 +5,10 @@ he trades. Because volatility spikes in crises, his job already insures him agai
 the tool uses this to recommend a portfolio with fewer Treasuries and more growth assets than a
 standard client's, **using only methods from the QARM II lectures**.
 
+## Team
+
+Alexandre Levenishti, Matthieu Pagot, Jennifer Shao, Nathan Vuilleumier (MScF, HEC Lausanne).
+
 ## Run it
 
 ```bash
@@ -34,6 +38,7 @@ python -m scripts.precompute              # rerun all backtests (13 commodities 
 | `src/model.py` | The client's problem: the bonus as a fixed-weight asset in the course QP |
 | `src/backtest.py` | Walk-forward backtest and statistics |
 | `scripts/precompute.py` | Precomputes the backtests used by the app |
+| `scripts/trading_house_check.py` | Outside check of the bonus assumption with trading-house profits (`data/external/trading_houses.csv`) |
 | `app/streamlit_app.py` | The app (5 tabs) |
 | `tests/` | Reproduction of LN2 Ex.3, LN3 Ex.5, LN3 Ex.12, LN6 Ex.8; cross-check with `scipy.optimize.minimize` (SLSQP, as in the labs); hedgeability rule |
 
@@ -62,7 +67,7 @@ python -m scripts.precompute              # rerun all backtests (13 commodities 
 11. **Solver:** cvxpy (Clarabel). `tests/test_scipy_crosscheck.py` solves the same problem with
    `scipy.optimize.minimize` (SLSQP), the labs' solver, and finds the same weights (within 0.1 pp).
 
-## Results (2011–12 to Oct 2026, out of sample, TE 3%)
+## Results (Jun 2012 to Oct 2026, out of sample, TE 3%)
 
 - Total-wealth return per unit of total risk is higher than the benchmark's in 36 of 39
   commodity × profile cases (exceptions: Senior wheat and cotton, Confirmed natural gas).
@@ -77,6 +82,27 @@ python -m scripts.precompute              # rerun all backtests (13 commodities 
 - **Stress tests:** in crises the bonus jumps and the recommended portfolio, which holds less crash
   insurance, can lose more than the benchmark (WTI 2008: total wealth +26% vs +32%). The gain comes in calm
   years when the bonus falls (WTI 2017: −9.4% vs −10.8%; 2021: −10.0% vs −12.7%).
+
+## Outside check of the bonus assumption
+
+Trader bonuses are not public, but bonus pools follow profits, and trading houses publish theirs.
+`python -m scripts.trading_house_check` correlates (in logs) yearly profits with the average realised
+volatility of the commodities they trade, 2015–2025 (n = 11):
+
+| Profits | Energy & metals volatility | Oil volatility only |
+|---|---|---|
+| Trafigura net profit (FY to September) | r = 0.62 (p = 0.04) | r = 0.08 (p = 0.82) |
+| Glencore Marketing Adjusted EBIT | r = 0.61 (p = 0.05) | r = 0.28 (p = 0.41) |
+
+Reading: profits rise with turbulence across energy and metals markets (record years 2020 and 2022;
+Vitol, which does not publish accounts, reported a record USD 15.1bn profit in 2022 and doubled average
+staff pay), but only weakly with oil volatility alone: the 2015–16 oil crash was very volatile while
+profits stayed flat. The direction of our assumption is supported; its strength for a single commodity is not.
+The app's oil trader therefore uses WTI volatility as a proxy for the turbulence of the markets his desk trades.
+
+Sources: Trafigura annual reports 2016, 2021 and 2025; Glencore preliminary results 2016–2025
+(Marketing Adjusted EBIT); Vitol: Bloomberg, "Oil Trader Vitol Doubled Average Pay on Record $15.1 Billion
+Profit", July 2023, and Financial Times reporting on 2023–2024 results.
 
 ## Limitations
 
