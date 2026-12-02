@@ -17,6 +17,8 @@ from src.data import load
 from src.estimation import extended_matrix, bonus_returns, bonus_scale, annual_bonus_change, ledoit_wolf_cc
 from src.engine import implied_premia, tracking_error, risk_contributions, gaussian_es, erc, qp
 from src.model import optimise, resampled, total_wealth_weights, hedgeability
+from src.outside_check import pairs as house_pairs, correlations as house_correlations
+from src.config import MAX_WEIGHT, CLASS_BOUNDS
 
 BLUE, GREY, ORANGE, LIGHT = '#2a6fdb', '#9aa0a6', '#e8710a', '#e8eaed'
 NAMES = [ASSET_NAMES[a] for a in ASSETS]
@@ -62,6 +64,18 @@ def wanted_te(c, h):
     M, *_, hedge = job_inputs(c)
     w = optimise(M, c, h, te=None, hedge=hedge)
     return tracking_error(w, client_benchmark(c), M[:N, :N])
+
+
+@st.cache_data
+def r2_all():
+    """Hedgeability R² for every commodity (same rule as the recommendation)."""
+    return pd.Series({cc: job_inputs(cc)[4] for cc in COMMODITIES}).sort_values(ascending=False)
+
+
+@st.cache_data
+def house_data():
+    ret, rf, vol, reg = data()
+    return house_pairs(vol), house_correlations(vol)
 
 
 @st.cache_data
@@ -155,11 +169,12 @@ sig_x, es_x, rc_x = tw_stats(x)
 sig_e, es_e, rc_e = tw_stats(w_erc)
 
 st.title("The Commodity Trader's Portfolio")
+st.markdown('> *Your job pays you when markets crash. You don\'t need to pay for that insurance twice.*')
 st.markdown(f"**{c} trader** · wealth USD {W:,.0f} · expected bonus next year USD {exp_bonus:,.0f} "
             f"· current volatility regime: **{regime}**")
 
 tabs = st.tabs(['1 · Profile', '2 · Your job, your risk', '3 · Recommended portfolio',
-                '4 · Why not plain Markowitz?', '5 · Evidence'])
+                '4 · What we tried', '5 · Evidence'])
 
 # ------------------------------------------------------------------ tab 1: profile
 with tabs[0]:
@@ -182,6 +197,23 @@ with tabs[0]:
     fig.update_layout(height=400, yaxis_title='Annualised volatility, %', margin=dict(t=50, b=10),
                       legend=dict(orientation='h', y=-0.12), title=f'{c} futures volatility')
     st.plotly_chart(fig, width='stretch')
+
+    q1, q2 = st.columns(2)
+    with q1:
+        st.markdown('**Your question**')
+        st.markdown("*\"My bank gives me the same balanced portfolio as everyone else. Is that right for someone "
+                    "whose income depends on commodity markets?\"*")
+        st.markdown('**Our answer in one line:** a trader earns most when markets move a lot, which is in crises. '
+                    'Your job already insures you against crashes, so you need less crash insurance (Treasuries) '
+                    'in your portfolio, and can hold more growth assets without more total risk.')
+    with q2:
+        st.markdown('**Your constraints**')
+        excl0 = ', '.join(ASSET_NAMES[a] for a in EXCLUDE[c])
+        bounds = ' · '.join(f'{k_} {lo * 100:.0f}–{hi * 100:.0f}%' for k_, (lo, hi) in CLASS_BOUNDS.items())
+        st.markdown(f"- **Compliance:** nothing that contains the commodity you trade (excluded: {excl0}).\n"
+                    f"- **Long-only**, at most {MAX_WEIGHT * 100:.0f}% per asset.\n"
+                    f"- **Asset classes:** {bounds}.\n"
+                    f"- **Mandate:** tracking error at most {te * 100:.1f}% versus the bank's standard portfolio.")
 
 # ------------------------------------------------------------------ tab 2: job risk
 with tabs[1]:
@@ -214,6 +246,31 @@ with tabs[1]:
                    f'mostly by {c}-specific factors (weather, storage, supply), so the estimated links with the '
                    f'assets are mostly noise. **The model does not try to hedge your job: the recommendation stays '
                    f'on the standard portfolio.**')
+
+    with st.expander('Is the bonus assumption realistic? Check with real trading-house profits', expanded=False):
+        hp, hc = house_data()
+        e1, e2 = st.columns([3, 2])
+        with e1:
+            fh = go.Figure()
+            for name_, colr in [('Trafigura net profit', BLUE), ('Glencore marketing EBIT', ORANGE)]:
+                d_ = hp[hp.house == name_]
+                lab = d_['year'].where(d_['year'].isin([2015, 2016, 2020, 2022, 2023])).astype('Int64').astype(str).replace('<NA>', '')
+                fh.add_trace(go.Scatter(x=d_['vol'], y=d_['profit'], mode='markers+text', name=name_,
+                                        text=lab, textposition='top center',
+                                        marker=dict(size=10, color=colr)))
+            fh.update_layout(height=380, margin=dict(t=10, b=10), legend=dict(orientation='h', y=1.12),
+                             xaxis_title='Energy & metals volatility, % (year average)', yaxis_title='USD bn a year')
+            st.plotly_chart(fh, width='stretch')
+        with e2:
+            st.table(hc[['profits', 'volatility', 'r (logs)', 'p-value']].rename(
+                columns={'profits': 'Profits', 'volatility': 'vs volatility of', 'r (logs)': 'r', 'p-value': 'p'})
+                .set_index('Profits').style.format({'r': '{:.2f}', 'p': '{:.2f}'}))
+            st.markdown('Bonus pools follow profits. Profits rise with turbulence across **energy and metals** '
+                        '(r ≈ 0.6; record years 2020 and 2022; Vitol doubled average staff pay in 2022), but only '
+                        'weakly with **oil volatility alone**: the 2015–16 oil crash was volatile while profits '
+                        'stayed flat. The direction of the assumption holds; its exact strength is uncertain.')
+        st.caption('Sources: Trafigura annual reports (FY to September); Glencore preliminary results (Marketing '
+                   'Adjusted EBIT); Vitol: Bloomberg, July 2023. Data in data/external/trading_houses.csv.')
 
     col1, col2 = st.columns(2)
     with col1:
@@ -283,6 +340,35 @@ with tabs[2]:
         st.dataframe(risk.style.format('{:.1f}'), width='stretch')
         st.caption('Total wealth = portfolio + expected bonus, one-year horizon.')
 
+    st.subheader('Two guardrails')
+    g1, g2 = st.columns(2)
+    with g1:
+        r2s = r2_all()
+        fr = go.Figure(go.Bar(x=r2s.values * 100, y=r2s.index, orientation='h',
+                              marker_color=[(BLUE if v >= HEDGE_R2_MIN else ORANGE) if k_ != c else '#1b1b1b'
+                                            for k_, v in r2s.items()]))
+        fr.add_vline(x=HEDGE_R2_MIN * 100, line_dash='dash', line_color='#333',
+                     annotation_text=f'threshold {HEDGE_R2_MIN:.0%}', annotation_position='bottom right')
+        fr.update_layout(title='1 · Hedgeability R² by commodity (yours in black)', height=420,
+                         margin=dict(t=40, b=10), xaxis_title='Share of the bonus explained by markets, %',
+                         yaxis=dict(autorange='reversed'))
+        st.plotly_chart(fr, width='stretch')
+        st.caption('Blue: hedged. Orange: markets explain too little of the bonus, so the recommendation stays on '
+                   'the standard portfolio: when the job risk cannot be hedged with markets, we do less.')
+    with g2:
+        rows_te = []
+        for p_, (W_, B_) in PRESETS.items():
+            h_ = B_ * k / W_
+            tw = wanted_te(c, round(h_, 3)) if hedge else 0.0
+            rows_te.append({'Profile': p_, 'Bonus / wealth': f'{h_:.2f}',
+                            'Wanted TE %': f'{tw * 100:.1f}', 'Cap %': f'{te * 100:.1f}',
+                            'Cap binds?': 'yes' if tw > te + 1e-4 else 'no'})
+        st.markdown(f'**2 · The bank\'s tracking-error cap ({te * 100:.1f}%)**')
+        st.dataframe(pd.DataFrame(rows_te).set_index('Profile'), width='stretch')
+        st.caption('Wanted TE = how far the model would move without the mandate. Profiles whose wanted TE is '
+                   'above the cap all stop at the cap and get the same weights; the profile then changes total '
+                   'risk, not the portfolio. Try Coffee or Wheat with the Senior profile: the cap no longer binds.')
+
     with st.expander('How the recommendation is computed (course methods only)'):
         st.markdown(
             "1. **Covariances** (LN3): Ledoit-Wolf shrinkage towards constant correlation, plus a bonus row "
@@ -302,6 +388,21 @@ with tabs[2]:
 
 # ------------------------------------------------------------------ tab 4: why not plain Markowitz
 with tabs[3]:
+    st.subheader('What we tried, what failed, and what we checked')
+    tried = pd.DataFrame([
+        ['"Hedge the bonus": minimise total risk', 'Total risk unchanged (±0.1 pp)',
+         'Premise was backwards: the bonus already pays in crises'],
+        ['Regime views in Black-Litterman (LN4)', 'Sharpe 0.67 vs 0.72, 14% monthly turnover',
+         'Regime views are noise (LN3 stability)'],
+        ['Free Markowitz on 9 assets (LN1)', 'Same corner portfolio for every client',
+         'Instability (LN3): fixed by the TE budget and resampling (charts below)'],
+        ['Equal risk contribution (LN5)', 'Worse than the benchmark',
+         'Fills up with safe bonds, the crash insurance the job already provides'],
+        ['Check: same problem with scipy, as in the labs', 'Same weights within 0.1 pp',
+         'The engine is the course optimisation, solved with cvxpy'],
+    ], columns=['Attempt', 'What happened', 'What we learned'])
+    st.table(tried.set_index('Attempt'))
+
     st.subheader('Textbook Markowitz jumps between corners; the course engine stays diversified')
     col1, col2 = st.columns(2)
     vols, Wf = composition_map_free(c)
@@ -359,6 +460,20 @@ with tabs[4]:
         fig.update_layout(height=320, title='Model weights over time', yaxis_title='%', margin=dict(t=40, b=10))
         st.plotly_chart(fig, width='stretch')
 
+    st.subheader('All 39 cases: 13 commodities × 3 profiles')
+    summ_all = backtest_summary()
+    pv = summ_all.pivot_table(index=['commodity', 'preset'], columns='metric', values=['benchmark', 'model'])
+    wins = int((pv[('model', 'Total return / total risk')] > pv[('benchmark', 'Total return / total risk')]).sum())
+    dret = pv[('model', 'Return (%/yr)')] - pv[('benchmark', 'Return (%/yr)')]
+    tstat = pv[('model', 't-stat vs benchmark')].groupby(level=0).first()
+    s1, s2, s3 = st.columns(3)
+    s1.metric('Cases with more return per unit of total risk', f'{wins} / {len(pv)}')
+    s2.metric('Extra portfolio return, average', f'{dret.mean():+.1f} pp a year',
+              f'range {dret.min():+.1f} to {dret.max():+.1f}', delta_color='off')
+    s3.metric('Commodities with t ≥ 2', f'{int((tstat >= 1.995).sum())} / {len(tstat)}')
+    st.caption('One bet repeated, not independent proofs: every case holds more growth assets during a bull '
+               'market. It is robustness, not alpha.')
+
     st.subheader('Stress tests on today\'s portfolios (portfolio + bonus)')
     b_m = bonus_returns(vol[c]).reindex(ret.index)
     rows = []
@@ -382,6 +497,11 @@ with tabs[4]:
             'client-specific answer: when markets explain enough of the bonus (oil, gold, silver...), the extra '
             'risk is absorbed by the bonus and total risk barely moves; when they do not (natural gas, cocoa), '
             'the model does not hedge noise and stays on the benchmark.')
+    st.subheader('Our recommendation')
+    st.success('**Treat the bonus as part of your wealth.** For an oil trader, that means moving about 21 points '
+               'out of Treasuries and investment-grade credit into growth assets, within the bank\'s 3% '
+               'tracking-error mandate, while total risk stays the same or falls. For a trader whose bonus markets '
+               'cannot explain (natural gas, cocoa), keep the standard portfolio.')
     with st.expander('Limitations'):
         st.markdown(
             "- The bonus is assumed proportional to the commodity's volatility (elasticity 1).\n"
