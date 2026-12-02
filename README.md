@@ -38,8 +38,9 @@ python -m scripts.precompute              # rerun all backtests (13 commodities 
 | `src/model.py` | The client's problem: the bonus as a fixed-weight asset in the course QP |
 | `src/backtest.py` | Walk-forward backtest and statistics |
 | `scripts/precompute.py` | Precomputes the backtests used by the app |
+| `src/outside_check.py` | Trading-house profits vs volatility (used by the app and the script) |
 | `scripts/trading_house_check.py` | Outside check of the bonus assumption with trading-house profits (`data/external/trading_houses.csv`) |
-| `app/streamlit_app.py` | The app (5 tabs) |
+| `app/streamlit_app.py` | The app (5 tabs: profile and constraints · job risk and trading-house check · recommendation and guardrails · what we tried · evidence and recommendation) |
 | `tests/` | Reproduction of LN2 Ex.3, LN3 Ex.5, LN3 Ex.12, LN6 Ex.8; cross-check with `scipy.optimize.minimize` (SLSQP, as in the labs); hedgeability rule |
 
 ## Method in brief
